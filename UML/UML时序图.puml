@@ -1,14 +1,37 @@
 @startuml
+skinparam shadowing false
+
 actor 参与者
 participant "报名服务" as RS
 participant "活动" as A
+participant "报名记录" as R
+participant "通知服务" as N
 database 数据库 as DB
 
-参与者 -> RS : 提交报名
-RS -> A : 查询剩余名额
+参与者 -> RS : 提交报名(活动ID)
+RS -> A : 查询活动状态与剩余名额
 A -> DB : 读取名额
 DB --> A : 返回名额
-A --> RS : 名额充足
-RS -> DB : 保存报名记录
-RS --> 参与者 : 报名成功
+alt 名额充足
+  A -> R : 创建报名记录(已报名)
+  R -> DB : 保存记录
+  RS --> 参与者 : 报名成功
+else 名额已满
+  A -> R : 创建候补记录
+  R -> DB : 保存记录
+  RS --> 参与者 : 进入候补队列
+end
+
+参与者 -> RS : 取消报名
+RS -> R : 状态改为已取消
+R -> A : 释放名额
+A -> N : 通知候补队首
+N --> 参与者 : 请在限时内确认
+alt 限时内确认
+  参与者 -> RS : 确认候补
+  RS -> R : 状态改为已报名
+  RS --> 参与者 : 确认成功
+else 超时未确认
+  RS -> N : 顺位给下一位候补
+end
 @enduml

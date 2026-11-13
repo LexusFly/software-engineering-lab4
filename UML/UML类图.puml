@@ -1,42 +1,90 @@
 @startuml
 skinparam classAttributeIconSize 0
+skinparam shadowing false
 
 class User {
   - id : Long
   - studentNo : String
   - name : String
-  - password : String
-  - role : String
-  - memberTag : String
+  - passwordHash : String
+  - role : Role
+  - memberTag : MemberTag
+  - status : UserStatus
   + login() : boolean
+  + isBlacklisted() : boolean
 }
 
 class Activity {
   - id : Long
   - title : String
+  - description : String
   - startTime : DateTime
   - location : String
   - price : BigDecimal
-  - quota : int
-  - status : String
+  - quotaClub : int
+  - quotaExternal : int
+  - status : ActivityStatus
   + publish() : void
+  + cancel() : void
+  + updateSchedule() : void
+  + remainingQuota(tag : MemberTag) : int
 }
 
 class Registration {
   - id : Long
-  - status : String
-  - verifyCode : String
+  - status : RegistrationStatus
+  - joinedAt : DateTime
+  - confirmDeadline : DateTime
   + confirm() : boolean
   + cancel() : boolean
+  + checkIn() : boolean
+}
+
+class TicketCode {
+  - code : String
+  - used : boolean
+  - createdAt : DateTime
+  + verify() : boolean
 }
 
 class OperationLog {
   - id : Long
   - action : String
+  - targetType : String
   - createdAt : DateTime
 }
 
-User "1" -- "*" Registration
-Activity "1" -- "*" Registration
-User "1" -- "*" OperationLog
+enum Role {
+  PARTICIPANT
+  PUBLISHER
+  CHECKER
+  ADMIN
+}
+
+enum MemberTag {
+  CLUB
+  EXTERNAL
+}
+
+enum ActivityStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  CANCELLED
+  FINISHED
+}
+
+enum RegistrationStatus {
+  WAITING
+  CONFIRMED
+  CHECKED_IN
+  ABSENT
+  CANCELLED
+}
+
+User "1" -- "*" Registration : 提交 >
+Activity "1" -- "*" Registration : 包含 >
+Registration "1" -- "1" TicketCode : 生成 >
+User "1" -- "*" OperationLog : 产生 >
+User "1" -- "*" Activity : 发布 >
 @enduml
