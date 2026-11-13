@@ -1,0 +1,14 @@
+@startuml
+actor 参与者
+participant "报名服务" as RS
+participant "活动" as A
+database 数据库 as DB
+
+参与者 -> RS : 提交报名
+RS -> A : 查询剩余名额
+A -> DB : 读取名额
+DB --> A : 返回名额
+A --> RS : 名额充足
+RS -> DB : 保存报名记录
+RS --> 参与者 : 报名成功
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class User {
+  - id : Long
+  - studentNo : String
+  - name : String
+  - password : String
+  - role : String
+  - memberTag : String
+  + login() : boolean
+}
+
+class Activity {
+  - id : Long
+  - title : String
+  - startTime : DateTime
+  - location : String
+  - price : BigDecimal
+  - quota : int
+  - status : String
+  + publish() : void
+}
+
+class Registration {
+  - id : Long
+  - status : String
+  - verifyCode : String
+  + confirm() : boolean
+  + cancel() : boolean
+}
+
+class OperationLog {
+  - id : Long
+  - action : String
+  - createdAt : DateTime
+}
+
+User "1" -- "*" Registration
+Activity "1" -- "*" Registration
+User "1" -- "*" OperationLog
+@enduml

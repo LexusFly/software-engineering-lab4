@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor 参与者
+actor 发布者
+actor 检票人员
+actor 平台管理员
+
+rectangle 活动票务与报名系统 {
+  usecase "查询活动" as UC1
+  usecase "报名 / 候补" as UC2
+  usecase "取消报名" as UC3
+  usecase "确认候补" as UC4
+  usecase "查看验证码" as UC5
+  usecase "创建活动" as UC6
+  usecase "提交审核" as UC7
+  usecase "审核活动" as UC8
+  usecase "修改 / 取消活动" as UC9
+  usecase "核验验证码" as UC10
+  usecase "管理黑名单" as UC11
+  usecase "统计与导出" as UC12
+  usecase "查询日志" as UC13
+}
+
+参与者 --> UC1
+参与者 --> UC2
+参与者 --> UC3
+参与者 --> UC4
+参与者 --> UC5
+
+发布者 --> UC6
+发布者 --> UC7
+
+检票人员 --> UC10
+
+平台管理员 --> UC8
+平台管理员 --> UC9
+平台管理员 --> UC11
+平台管理员 --> UC12
+平台管理员 --> UC13
+@enduml
