@@ -1,0 +1,55 @@
+# 编译
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/cli.o src/cli.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/crypto.o src/crypto.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/domain.o src/domain.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/main.o src/main.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/services.o src/services.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -c -o build/store.o src/store.cpp
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -o build/ticket_app build/cli.o build/crypto.o build/domain.o build/main.o build/services.o build/store.o -lsqlite3
+
+# 自测
+c++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Wshadow -I. -o build/test_rules tests/test_rules.cpp build/cli.o build/crypto.o build/domain.o build/services.o build/store.o -lsqlite3
+./build/test_rules
+[ ok ] 候补 -> 已报名 允许
+[ ok ] 已报名 -> 已签到 允许
+[ ok ] 已签到 -> 已取消 不允许
+[ ok ] 缺席 -> 已报名 不允许
+[ ok ] 时间解析成功
+[ ok ] 时间往返一致
+[ ok ] 金额格式化为两位小数
+[ ok ] 同一盐值散列结果稳定
+[ ok ] 不同口令散列不同
+[ ok ] 姓名解密成功
+[ ok ] 姓名往返一致
+[ ok ] 姓名脱敏规则
+[ ok ] 打开测试库
+[ ok ] 初始化表结构
+[ ok ] 注册发布者
+[ ok ] 注册参与者甲
+[ ok ] 注册参与者乙
+[ ok ] 创建活动
+[ ok ] 提交审核
+[ ok ] 注册管理员
+[ ok ] 审核发布
+[ ok ] 甲报名成功
+[ ok ] 甲名额充足直接确认
+[ ok ] 乙报名成功
+[ ok ] 乙名额已满进入候补
+[ ok ] 重复报名被拦截
+[ ok ] 甲取消报名
+[ ok ] 乙被顺位提升
+[ ok ] 顺位后带确认时限
+[ ok ] 乙确认候补
+全部用例通过
+
+# 演示
+已写入 5 个演示账号（密码均为 123456）
+活动 #1 已发布，社团名额 1、外部名额 1
+张三报名 -> 已报名
+李四报名 -> 已报名
+管理员报名 -> 候补中（候补第 1 位）
+张三取消后，管理员候补 -> 已报名（请于 2026-11-27 14:38 前确认）
+管理员确认候补 -> 已报名
+李四验证码 xT7KgjAZB2 核验：签到成功
+重复核验：该验证码已签到，未重复计数
+统计：已报名 2，已签到 1，候补 0，签到率 50%
