@@ -14,6 +14,7 @@ code/
 │   ├── store.h / .cpp       数据访问层：SQLite 封装 + 5 个 DAO（包图的 DAO 包）
 │   ├── services.h / .cpp    业务逻辑层：7 个模块（包图的业务逻辑层）
 │   ├── cli.h / .cpp         表现层：菜单驱动的命令行界面与演示流程
+│   ├── web.h / .cpp         表现层：内置 HTTP 服务器与网页渲染
 │   └── main.cpp             入口与参数解析
 └── tests/test_rules.cpp     规则自测：状态机、加密往返、限额、候补顺位
 ```
@@ -32,7 +33,20 @@ make lint       # cpplint 风格检查（需先 pip install cpplint）
 
 依赖：clang++（或 g++）支持 C++17、系统自带 SQLite3 开发库（macOS SDK 已带）。
 
-交互运行：
+## 两种界面
+
+### 浏览器界面（推荐演示用）
+
+```bash
+./build/ticket_app --db ticket.db --seed --web 8080
+```
+
+然后浏览器打开 <http://127.0.0.1:8080>。页面包括：登录/注册、活动查询与报名、
+我的报名（取消、确认候补、查看验证码）、发布活动、审核发布、验票、统计与黑名单、
+操作日志、导出报名名单 CSV。`src/web.cpp` 是内置的极简 HTTP 服务器（POSIX socket），
+不依赖任何第三方库。
+
+### 命令行界面
 
 ```bash
 ./build/ticket_app --db ticket.db --seed

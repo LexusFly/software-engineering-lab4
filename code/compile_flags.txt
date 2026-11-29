@@ -1,2 +1,8 @@
+-x
+c++
 -std=c++17
 -I.
+-isysroot
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+-isystem
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1
