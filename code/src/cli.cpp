@@ -4,12 +4,9 @@
 
 #include "src/cli.h"
 
-#include <cstdint>
-#include <iostream>
 #include <string>
 #include <vector>
 
-#include "src/crypto.h"
 #include "src/domain.h"
 #include "src/services.h"
 #include "src/store.h"
@@ -341,8 +338,12 @@ bool RegisterUser(App* app, std::istream* in, std::ostream* out) {
   return ok;
 }
 
-void SeedDemo(App* app, std::ostream* out) {
-  UserDao users(&app->db);
+}  // namespace
+
+void SeedDemoData(Database* db, std::ostream* out) {
+  LogService log(db);
+  AuthService auth(db, &log);
+  UserDao users(db);
   User existing;
   if (users.FindByStudentNo("221098218", &existing)) return;
   struct SeedUser {
@@ -361,13 +362,12 @@ void SeedDemo(App* app, std::ostream* out) {
   Session session;
   for (const auto& seed : seeds) {
     std::string error;
-    app->auth.Register(seed.student_no, "123456", seed.name, seed.role,
-                       seed.tag, &session, &error);
+    auth.Register(seed.student_no, "123456", seed.name, seed.role, seed.tag,
+                  &session, &error);
   }
   *out << "已写入 5 个演示账号（密码均为 123456）\n";
 }
 
-}  // namespace
 
 int RunApp(const std::string& db_path, bool seed, std::istream* in,
            std::ostream* out) {
@@ -377,7 +377,7 @@ int RunApp(const std::string& db_path, bool seed, std::istream* in,
     *out << "打开数据库失败：" << error << "\n";
     return 1;
   }
-  if (seed) SeedDemo(&app, out);
+  if (seed) SeedDemoData(&app.db, out);
   bool running = true;
   while (running) {
     *out << "\n=== 活动票务与报名系统 ===\n"
@@ -424,7 +424,7 @@ int RunDemo(const std::string& db_path, std::ostream* out) {
     *out << "打开数据库失败：" << error << "\n";
     return 1;
   }
-  SeedDemo(&app, out);
+  SeedDemoData(&app.db, out);
   Session admin;
   app.auth.Login("221098218", "123456", &admin, &error);
   Session publisher;

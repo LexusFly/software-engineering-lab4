@@ -5,7 +5,6 @@
 #include "src/crypto.h"
 
 #include <cstdint>
-#include <cstring>
 #include <random>
 #include <string>
 #include <vector>

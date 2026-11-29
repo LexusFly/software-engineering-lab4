@@ -4,7 +4,6 @@
 
 #include "src/services.h"
 
-#include <cstdio>
 #include <ctime>
 #include <fstream>
 #include <string>

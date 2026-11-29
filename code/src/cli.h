@@ -12,9 +12,14 @@
 
 namespace ticket {
 
+class Database;
+
 // 启动命令行应用；seed 为 true 时写入演示数据。
 int RunApp(const std::string& db_path, bool seed, std::istream* in,
            std::ostream* out);
+
+// 写入 5 个演示账号（密码均为 123456），供命令行与 Web 界面共用。
+void SeedDemoData(Database* db, std::ostream* out);
 
 // 跑一段脚本化的演示流程，便于在实验报告中展示运行结果。
 int RunDemo(const std::string& db_path, std::ostream* out);
