@@ -1,0 +1,71 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2430884146
+INFO: Loaded 1 modules   (231 inline 8-bit counters): 231 [0x1044dc000, 0x1044dc0e7), 
+INFO: Loaded 1 PC tables (231 PCs): 231 [0x1044dc0e8,0x1044dcf58), 
+INFO:        2 files found in test/fuzz/corpus
+INFO: seed corpus: files: 2 min: 23B max: 24B total: 47B rss: 42MB
+#3	INITED cov: 12 ft: 12 corp: 2/47B exec/s: 0 rss: 43MB
+#11	NEW    cov: 16 ft: 16 corp: 3/67B lim: 24 exec/s: 0 rss: 43MB L: 20/24 MS: 3 ChangeBit-ChangeBit-EraseBytes-
+#37	REDUCE cov: 16 ft: 16 corp: 3/59B lim: 24 exec/s: 0 rss: 43MB L: 12/24 MS: 1 EraseBytes-
+#79	REDUCE cov: 16 ft: 16 corp: 3/54B lim: 24 exec/s: 0 rss: 43MB L: 7/24 MS: 2 ChangeBinInt-EraseBytes-
+#116	REDUCE cov: 16 ft: 16 corp: 3/51B lim: 24 exec/s: 0 rss: 43MB L: 4/24 MS: 2 ChangeByte-EraseBytes-
+#118	REDUCE cov: 16 ft: 16 corp: 3/50B lim: 24 exec/s: 0 rss: 43MB L: 3/24 MS: 2 CopyPart-EraseBytes-
+=================================================================
+==94264==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x00016b966630 at pc 0x000104bf3298 bp 0x00016b9665f0 sp 0x00016b965da0
+WRITE of size 17 at 0x00016b966630 thread T0
+    #0 0x000104bf3294 in strcpy+0x448 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x37294)
+    #1 0x00010449cac8 in ticket::PlantedBufferOverflow(char const*) prefix_planted.cpp:29
+    #2 0x000104498ce8 in LLVMFuzzerTestOneInput fuzz_target.cpp:26
+    #3 0x0001044b4f84 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) FuzzerLoop.cpp:624
+    #4 0x0001044b46f0 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) FuzzerLoop.cpp:520
+    #5 0x0001044b5efc in fuzzer::Fuzzer::MutateAndTestOne() FuzzerLoop.cpp:772
+    #6 0x0001044b696c in fuzzer::Fuzzer::Loop(std::__1::vector<fuzzer::SizedFile, std::__1::allocator<fuzzer::SizedFile>>&) FuzzerLoop.cpp:917
+    #7 0x0001044a75ec in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) FuzzerDriver.cpp:925
+    #8 0x0001044ba9b0 in main FuzzerMain.cpp:20
+    #9 0x00019b6aab94 in start+0x17b8 (dyld:arm64e+0xfffffffffff3ab94)
+
+Address 0x00016b966630 is located in stack of thread T0 at offset 48 in frame
+    #0 0x00010449ca10 in ticket::PlantedBufferOverflow(char const*) prefix_planted.cpp:27
+
+  This frame has 1 object(s):
+    [32, 48) 'buffer' (line 28) <== Memory access at offset 48 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow prefix_planted.cpp:29 in ticket::PlantedBufferOverflow(char const*)
+Shadow bytes around the buggy address:
+  0x00016b966380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x00016b966600: f1 f1 f1 f1 00 00[f3]f3 00 00 00 00 00 00 00 00
+  0x00016b966680: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 00 00 00 f2
+  0x00016b966700: f2 f2 f2 f2 00 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x00016b966780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x00016b966880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==94264==ABORTING
+MS: 2 ChangeByte-InsertRepeatedBytes-; base unit: a07bb2b4498c808fb16eb585558ec99761bb776c
+0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x48,0x41,0x5f,0x0,
+HHHHHHHHHHHHHHA_\000
+artifact_prefix='test/fuzz/crashes/'; Test unit written to test/fuzz/crashes/crash-bee5011b6f58494e8129e2e223f97cd9aeb1eea7
+Base64: SEhISEhISEhISEhISEhBXwA=

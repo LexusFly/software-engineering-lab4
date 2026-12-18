@@ -1,0 +1,42 @@
+{
+  "1": {
+    "CWE": "CWE-401",
+    "name": "memleak",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "19",
+    "At": "return result;  // numbers 未 free",
+    "note": "植入缺陷：malloc 后未释放。cppcheck 报 \"Memory leak: numbers\"，修复前确认存在。"
+  },
+  "2": {
+    "CWE": "CWE-415",
+    "name": "doubleFree",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "28",
+    "At": "std::free(numbers);",
+    "note": "植入缺陷：同一指针 free 两次。cppcheck 报 \"Memory pointed to by 'numbers' is freed twice\"。"
+  },
+  "3": {
+    "CWE": "CWE-416",
+    "name": "deallocret",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "53",
+    "At": "return *numbers;",
+    "note": "植入缺陷：释放后使用。cppcheck 报 \"Returning/dereferencing 'numbers' after it is deallocated\"。"
+  },
+  "4": {
+    "CWE": "CWE-476",
+    "name": "nullPointerRedundantCheck",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "37",
+    "At": "return data[0];",
+    "note": "植入缺陷：判空分支为空，随后解引用。cppcheck 报可能的空指针解引用，属真实缺陷。"
+  },
+  "5": {
+    "CWE": "CWE-571",
+    "name": "duplicateCondition",
+    "File": "code/src/web.cpp",
+    "Line": "429",
+    "At": "if (is_admin) links.push_back({\"/review\", ...});\\nif (is_admin) links.push_back({\"/admin\", ...});",
+    "note": "真实缺陷（代码重复）：相邻两个 if 条件完全相同，可合并；已合并修复。"
+  }
+}

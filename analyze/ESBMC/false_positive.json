@@ -1,0 +1,18 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "unix.Stream",
+    "File": "code/src/web.cpp",
+    "Line": "773",
+    "At": "while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0)",
+    "reason": "误报：fread 在 EOF 返回 0，循环正常结束；分析器未对循环做归纳，误判为 EOF 后继续读。"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "unix.Stream",
+    "File": "code/src/web.cpp",
+    "Line": "773",
+    "At": "File position of the stream might be 'indeterminate' after a failed operation",
+    "reason": "误报：文件刚以 \"rb\" 打开、位置确定；该路径要求先前读失败才成立，分析器的路径条件不可达。"
+  }
+}

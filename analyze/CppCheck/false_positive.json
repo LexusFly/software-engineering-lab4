@@ -1,0 +1,34 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "objectIndex",
+    "File": "code/src/crypto.cpp",
+    "Line": "35",
+    "At": "w[i] = (static_cast<std::uint32_t>(block[i * 4]) << 24) | ...",
+    "reason": "误报：block 为 64 字节数组，循环 i<16，最大下标 63，不越界。"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "objectIndex",
+    "File": "code/src/crypto.cpp",
+    "Line": "36",
+    "At": "block[i * 4 + 1] << 16",
+    "reason": "同上，下标在 [0,63] 内，越界判断错误。"
+  },
+  "3": {
+    "CWE": "N/A",
+    "name": "objectIndex",
+    "File": "code/src/crypto.cpp",
+    "Line": "37",
+    "At": "block[i * 4 + 2] << 8",
+    "reason": "同上。"
+  },
+  "4": {
+    "CWE": "N/A",
+    "name": "objectIndex",
+    "File": "code/src/crypto.cpp",
+    "Line": "38",
+    "At": "static_cast<std::uint32_t>(block[i * 4 + 3])",
+    "reason": "同上。"
+  }
+}

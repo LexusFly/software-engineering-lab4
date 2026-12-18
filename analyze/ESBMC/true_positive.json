@@ -1,0 +1,42 @@
+{
+  "1": {
+    "CWE": "CWE-401",
+    "name": "MemoryLeak",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "18",
+    "At": "Potential leak of memory pointed to by 'numbers' [unix.Malloc]",
+    "note": "Clang Static Analyzer 报告；确为植入的内存泄漏。"
+  },
+  "2": {
+    "CWE": "CWE-415",
+    "name": "DoubleFree",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "28",
+    "At": "Attempt to free released memory [unix.Malloc]",
+    "note": "确为植入的重复释放。"
+  },
+  "3": {
+    "CWE": "CWE-476",
+    "name": "NullDereference",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "37",
+    "At": "Array access (from variable 'data') results in a null pointer dereference [core.NullDereference]",
+    "note": "确为植入的空指针解引用。"
+  },
+  "4": {
+    "CWE": "CWE-416",
+    "name": "UseAfterFree",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "53",
+    "At": "Use of memory after it is freed [unix.Malloc]",
+    "note": "确为植入的释放后使用。"
+  },
+  "5": {
+    "CWE": "CWE-563",
+    "name": "DeadStore",
+    "File": "code/src/web.cpp",
+    "Line": "345",
+    "At": "Value stored to 'tone' during its initialization is never read [deadcode.DeadStores]",
+    "note": "真实的小缺陷：tone 初始值不会被读取（368 行同）。"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "SQLInjection",
+    "File": "code/src/store.cpp",
+    "Line": "357",
+    "At": "std::string sql = ... \" AND (title LIKE ? OR location LIKE ?)\"",
+    "reason": "误报：模型只看到 SQL 字符串拼接，忽略后续全部使用参数绑定（BindText/BindInt），用户输入不进入 SQL 文本。"
+  },
+  "2": {
+    "CWE": "CWE-125",
+    "name": "OutOfBoundsRead",
+    "File": "code/src/crypto.cpp",
+    "Line": "35",
+    "At": "block[i * 4 + 3]",
+    "reason": "误报：模型未追踪 block 长度 64 与 i<16 的约束，实际下标最大 63。"
+  }
+}
