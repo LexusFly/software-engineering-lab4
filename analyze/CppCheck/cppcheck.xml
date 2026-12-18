@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.23.0"/>
+    <errors>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;istream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;istream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/cli.h" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;ostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;ostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/cli.h" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/cli.h" line="11" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/cli.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/cli.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.h" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.h" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.h" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.h" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.h" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.h" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.h" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.h" line="11" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/cli.cpp">
+            <location file="src/cli.cpp" line="0" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstddef&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstddef&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.h" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.h" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;random&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;random&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.cpp" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/crypto.cpp" line="10" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="0" column="0"/>
+        </error>
+        <error id="objectIndex" severity="warning" msg="The address of variable &apos;block&apos; might be accessed at non-zero index." verbose="The address of variable &apos;block&apos; might be accessed at non-zero index." cwe="758" hash="7677656592915400940" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="35" column="45"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Calling function &apos;CompressBlock&apos;, 1st argument &apos;&amp;block[offset]&apos; value is lifetime=block"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Address of variable taken here."/>
+        </error>
+        <error id="objectIndex" severity="warning" msg="The address of variable &apos;block&apos; might be accessed at non-zero index." verbose="The address of variable &apos;block&apos; might be accessed at non-zero index." cwe="758" hash="1249429284277233228" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="36" column="45"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Calling function &apos;CompressBlock&apos;, 1st argument &apos;&amp;block[offset]&apos; value is lifetime=block"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Address of variable taken here."/>
+        </error>
+        <error id="objectIndex" severity="warning" msg="The address of variable &apos;block&apos; might be accessed at non-zero index." verbose="The address of variable &apos;block&apos; might be accessed at non-zero index." cwe="758" hash="14403141787274295782" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="37" column="45"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Calling function &apos;CompressBlock&apos;, 1st argument &apos;&amp;block[offset]&apos; value is lifetime=block"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Address of variable taken here."/>
+        </error>
+        <error id="objectIndex" severity="warning" msg="The address of variable &apos;block&apos; might be accessed at non-zero index." verbose="The address of variable &apos;block&apos; might be accessed at non-zero index." cwe="758" hash="13611145217044522510" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="38" column="44"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Calling function &apos;CompressBlock&apos;, 1st argument &apos;&amp;block[offset]&apos; value is lifetime=block"/>
+            <location file="src/crypto.cpp" line="115" column="19" info="Address of variable taken here."/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::fill or std::generate algorithm instead of a raw loop." verbose="Consider using std::fill or std::generate algorithm instead of a raw loop." cwe="398" hash="17757520504937666227" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="130" column="31"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::count_if algorithm instead of a raw loop." verbose="Consider using std::count_if algorithm instead of a raw loop." cwe="398" hash="14195343116262956488" file0="src/crypto.cpp">
+            <location file="src/crypto.cpp" line="205" column="65"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cinttypes&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cinttypes&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstring&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstring&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.cpp" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;ctime&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;ctime&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.cpp" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/domain.cpp" line="11" column="2"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" hash="16514889649886442950" file0="src/domain.cpp">
+            <location file="src/domain.cpp" line="33" column="29"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" hash="2438773011093617803" file0="src/domain.cpp">
+            <location file="src/domain.cpp" line="76" column="28"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" hash="1248511268379113792" file0="src/domain.cpp">
+            <location file="src/domain.cpp" line="102" column="33"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" hash="10364909393129742221" file0="src/domain.cpp">
+            <location file="src/domain.cpp" line="116" column="33"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" hash="7608260919862333417" file0="src/domain.cpp">
+            <location file="src/domain.cpp" line="126" column="29"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/main.cpp" line="5" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/main.cpp" line="6" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/main.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.h" line="9" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/main.cpp">
+            <location file="src/main.cpp" line="0" column="0"/>
+        </error>
+        <error id="constParameter" severity="style" msg="Parameter &apos;argv&apos; can be declared as const array" verbose="Parameter &apos;argv&apos; can be declared as const array" cwe="398" hash="9514584047002553398" file0="src/main.cpp">
+            <location file="src/main.cpp" line="25" column="26" info="Parameter &apos;argv&apos; can be declared as const array"/>
+            <symbol>argv</symbol>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/planted_defects.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/planted_defects.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstring&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstring&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/planted_defects.cpp" line="9" column="2"/>
+        </error>
+        <error id="memleak" severity="error" msg="Memory leak: numbers" verbose="Memory leak: numbers" cwe="401" hash="92799742772802769" file0="src/planted_defects.cpp">
+            <location file="src/planted_defects.cpp" line="19" column="3"/>
+            <symbol>numbers</symbol>
+        </error>
+        <error id="doubleFree" severity="error" msg="Memory pointed to by &apos;numbers&apos; is freed twice." verbose="Memory pointed to by &apos;numbers&apos; is freed twice." cwe="415" hash="8191723892909355551" file0="src/planted_defects.cpp">
+            <location file="src/planted_defects.cpp" line="28" column="8"/>
+            <location file="src/planted_defects.cpp" line="27" column="8"/>
+            <symbol>numbers</symbol>
+        </error>
+        <error id="deallocret" severity="error" msg="Returning/dereferencing &apos;numbers&apos; after it is deallocated / released" verbose="Returning/dereferencing &apos;numbers&apos; after it is deallocated / released" cwe="672" hash="6033183662038258078" file0="src/planted_defects.cpp">
+            <location file="src/planted_defects.cpp" line="53" column="3"/>
+            <location file="src/planted_defects.cpp" line="52" column="8"/>
+            <symbol>numbers</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;data==nullptr&apos; is redundant or there is possible null pointer dereference: data." verbose="Either the condition &apos;data==nullptr&apos; is redundant or there is possible null pointer dereference: data." cwe="476" hash="7782244973033074072" file0="src/planted_defects.cpp">
+            <location file="src/planted_defects.cpp" line="37" column="10" info="Null pointer dereference"/>
+            <location file="src/planted_defects.cpp" line="34" column="12" info="Assuming that condition &apos;data==nullptr&apos; is not redundant"/>
+            <symbol>data</symbol>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;ctime&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;ctime&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;fstream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;fstream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.cpp" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/services.cpp" line="10" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/services.cpp">
+            <location file="src/services.cpp" line="0" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sqlite3.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;sqlite3.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.cpp" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.cpp" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/store.cpp" line="11" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/store.cpp">
+            <location file="src/store.cpp" line="0" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;st&apos; can be declared as pointer to const" verbose="Parameter &apos;st&apos; can be declared as pointer to const" cwe="398" hash="4130644320894833435" file0="src/store.cpp">
+            <location file="src/store.cpp" line="36" column="26" info="Parameter &apos;st&apos; can be declared as pointer to const"/>
+            <symbol>st</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;st&apos; can be declared as pointer to const" verbose="Parameter &apos;st&apos; can be declared as pointer to const" cwe="398" hash="18293954524569602403" file0="src/store.cpp">
+            <location file="src/store.cpp" line="53" column="30" info="Parameter &apos;st&apos; can be declared as pointer to const"/>
+            <symbol>st</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;st&apos; can be declared as pointer to const" verbose="Parameter &apos;st&apos; can be declared as pointer to const" cwe="398" hash="1460948322627781943" file0="src/store.cpp">
+            <location file="src/store.cpp" line="70" column="34" info="Parameter &apos;st&apos; can be declared as pointer to const"/>
+            <symbol>st</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;log&apos; can be declared as pointer to const" verbose="Parameter &apos;log&apos; can be declared as pointer to const" cwe="398" hash="15376214704143197244" file0="src/store.cpp">
+            <location file="src/store.cpp" line="600" column="32" info="Parameter &apos;log&apos; can be declared as pointer to const"/>
+            <symbol>log</symbol>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of algorithm instead of a raw loop." verbose="Consider using std::any_of algorithm instead of a raw loop." cwe="398" hash="5820906034296491827" file0="src/store.cpp">
+            <location file="src/store.cpp" line="206" column="32"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;arpa/inet.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;arpa/inet.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="8" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;netinet/in.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;netinet/in.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="9" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sys/socket.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;sys/socket.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="10" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;unistd.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;unistd.h&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="11" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cerrno&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cerrno&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="13" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="14" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="15" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="16" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="17" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;map&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;map&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="18" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sstream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;sstream&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="19" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="20" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="src/web.cpp" line="21" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="src/web.cpp">
+            <location file="src/web.cpp" line="0" column="0"/>
+        </error>
+        <error id="functionConst" severity="style" msg="Technically the member function &apos;ticket::::WebApp::NavBar&apos; can be const." verbose="The member function &apos;ticket::::WebApp::NavBar&apos; can be made a const function. Making this function &apos;const&apos; should not cause compiler errors. Even though the function can be made const function technically it may not make sense conceptually. Think about your design and the task of the function first - is it a function that must not change object internal state?" cwe="398" hash="1881401343604206178" inconclusive="true" file0="src/web.cpp">
+            <location file="src/web.cpp" line="414" column="21"/>
+            <location file="src/web.cpp" line="300" column="15"/>
+            <symbol>ticket::::WebApp::NavBar</symbol>
+        </error>
+        <error id="functionStatic" severity="style" msg="The member function &apos;ticket::::WebApp::LoginPage&apos; can be static." verbose="The member function &apos;ticket::::WebApp::LoginPage&apos; can be static." cwe="398" hash="8271742313574573972" file0="src/web.cpp">
+            <location file="src/web.cpp" line="447" column="21"/>
+            <location file="src/web.cpp" line="301" column="15"/>
+            <symbol>ticket::::WebApp::LoginPage</symbol>
+        </error>
+        <error id="duplicateCondition" severity="style" msg="The if condition is the same as the previous if condition" verbose="The if condition is the same as the previous if condition" cwe="398" hash="12896103334666149782" file0="src/web.cpp">
+            <location file="src/web.cpp" line="429" column="7" info="Second condition"/>
+            <location file="src/web.cpp" line="428" column="7" info="First condition"/>
+        </error>
+        <error id="uselessCallsSubstr" severity="performance" msg="Ineffective call of function &apos;substr&apos; because a prefix of the string is assigned to itself. Use resize() or pop_back() instead." verbose="Ineffective call of function &apos;substr&apos; because a prefix of the string is assigned to itself. Use resize() or pop_back() instead." cwe="398" hash="17620219701997892228" file0="src/web.cpp">
+            <location file="src/web.cpp" line="1060" column="48"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdio&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="tests/test_rules.cpp" line="6" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;cstdlib&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="tests/test_rules.cpp" line="7" column="2"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Standard library headers do not need to be provided to get proper results.">
+            <location file="tests/test_rules.cpp" line="8" column="2"/>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;IsTerminal&apos; is never used." verbose="The function &apos;IsTerminal&apos; is never used." cwe="561" hash="10438855797131297036">
+            <location file="src/domain.cpp" line="185" column="6"/>
+            <symbol>IsTerminal</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedLeak&apos; is never used." verbose="The function &apos;PlantedLeak&apos; is never used." cwe="561" hash="2314389424630688026">
+            <location file="src/planted_defects.cpp" line="14" column="5"/>
+            <symbol>PlantedLeak</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedDoubleFree&apos; is never used." verbose="The function &apos;PlantedDoubleFree&apos; is never used." cwe="561" hash="7543305798022239936">
+            <location file="src/planted_defects.cpp" line="23" column="5"/>
+            <symbol>PlantedDoubleFree</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedNullDeref&apos; is never used." verbose="The function &apos;PlantedNullDeref&apos; is never used." cwe="561" hash="14140841637335053970">
+            <location file="src/planted_defects.cpp" line="33" column="5"/>
+            <symbol>PlantedNullDeref</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedBufferOverflow&apos; is never used." verbose="The function &apos;PlantedBufferOverflow&apos; is never used." cwe="561" hash="15878786000196885819">
+            <location file="src/planted_defects.cpp" line="41" column="5"/>
+            <symbol>PlantedBufferOverflow</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedUseAfterFree&apos; is never used." verbose="The function &apos;PlantedUseAfterFree&apos; is never used." cwe="561" hash="8402182146580040252">
+            <location file="src/planted_defects.cpp" line="48" column="5"/>
+            <symbol>PlantedUseAfterFree</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedDivisionByZero&apos; is never used." verbose="The function &apos;PlantedDivisionByZero&apos; is never used." cwe="561" hash="15160605612306245361">
+            <location file="src/planted_defects.cpp" line="57" column="5"/>
+            <symbol>PlantedDivisionByZero</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;PlantedFormatString&apos; is never used." verbose="The function &apos;PlantedFormatString&apos; is never used." cwe="561" hash="4278106948581291381">
+            <location file="src/planted_defects.cpp" line="64" column="5"/>
+            <symbol>PlantedFormatString</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;UpdateSchedule&apos; is never used." verbose="The function &apos;UpdateSchedule&apos; is never used." cwe="561" hash="12047426134041302892">
+            <location file="src/services.cpp" line="229" column="23"/>
+            <symbol>UpdateSchedule</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;MarkAbsent&apos; is never used." verbose="The function &apos;MarkAbsent&apos; is never used." cwe="561" hash="4431081271978105394">
+            <location file="src/services.cpp" line="488" column="26"/>
+            <symbol>MarkAbsent</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;ListAll&apos; is never used." verbose="The function &apos;ListAll&apos; is never used." cwe="561" hash="2554748922086083376">
+            <location file="src/store.cpp" line="276" column="28"/>
+            <symbol>ListAll</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;ok&apos; is never used." verbose="The function &apos;ok&apos; is never used." cwe="561" hash="8165111001418568638">
+            <location file="src/store.h" line="46" column="8"/>
+            <symbol>ok</symbol>
+        </error>
+        <error id="unusedFunction" severity="style" msg="The function &apos;port&apos; is never used." verbose="The function &apos;port&apos; is never used." cwe="561" hash="539593079080951915">
+            <location file="src/web.cpp" line="294" column="7"/>
+            <symbol>port</symbol>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 186/189 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 186/189 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>

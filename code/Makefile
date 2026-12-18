@@ -5,9 +5,11 @@ LDLIBS ?=
 
 SRC := $(wildcard src/*.cpp)
 OBJ := $(patsubst src/%.cpp,build/%.o,$(SRC))
-TEST_SRC := $(wildcard tests/*.cpp)
+TEST_SRC := tests/test_rules.cpp
+INTEGRATION_SRC := tests/test_integration.cpp
 BIN := build/ticket_app
 TEST_BIN := build/test_rules
+INTEGRATION_BIN := build/test_integration
 LIB_OBJ := $(filter-out build/main.o,$(OBJ))
 
 .PHONY: all run demo test clean lint
@@ -25,8 +27,13 @@ $(TEST_BIN): $(TEST_SRC) $(LIB_OBJ)
 	@mkdir -p build
 	$(CXX) $(CXXFLAGS) -o $@ $(TEST_SRC) $(LIB_OBJ) $(LDFLAGS)
 
-test: $(TEST_BIN)
+$(INTEGRATION_BIN): $(INTEGRATION_SRC) $(LIB_OBJ)
+	@mkdir -p build
+	$(CXX) $(CXXFLAGS) -o $@ $(INTEGRATION_SRC) $(LIB_OBJ) $(LDFLAGS)
+
+test: $(TEST_BIN) $(INTEGRATION_BIN)
 	./$(TEST_BIN)
+	./$(INTEGRATION_BIN)
 
 run: $(BIN)
 	./$(BIN) --demo

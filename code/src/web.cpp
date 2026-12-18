@@ -14,7 +14,9 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <iterator>
 #include <map>
 #include <sstream>
 #include <string>
@@ -357,7 +359,6 @@ std::string StatusTag(RegistrationStatus status) {
       tone = "red";
       break;
     case RegistrationStatus::kCancelled:
-      tone = "gray";
       break;
   }
   return "<span class=\"pill " + std::string(tone) + "\">" + Label(status) +
@@ -368,7 +369,6 @@ std::string ActivityTag(ActivityStatus status) {
   const char* tone = "gray";
   switch (status) {
     case ActivityStatus::kDraft:
-      tone = "gray";
       break;
     case ActivityStatus::kPending:
       tone = "amber";
@@ -425,8 +425,10 @@ std::string WebApp::NavBar(const Session& session) {
                              {"/activities", "\u2315", "活动查询"},
                              {"/mine", "\u25A4", "我的报名"}};
   if (can_publish) links.push_back({"/publish", "\uFF0B", "发布活动"});
-  if (is_admin) links.push_back({"/review", "\u2713", "审核"});
-  if (is_admin) links.push_back({"/admin", "\u25A6", "统计与日志"});
+  if (is_admin) {
+    links.push_back({"/review", "\u2713", "审核"});
+    links.push_back({"/admin", "\u25A6", "统计与日志"});
+  }
   if (can_check) links.push_back({"/checkin", "\u25C8", "验票"});
   std::string nav;
   for (const auto& link : links) {
@@ -762,18 +764,25 @@ std::string WebApp::ExportCsv(const Session& session,
   auto it = query.find("id");
   if (it == query.end()) return std::string();
   const std::int64_t id = std::atoll(it->second.c_str());
-  const std::string path = "/tmp/ticket_export.csv";
+  // 每次导出使用唯一的临时文件，避免固定路径被抢占或泄漏给其他用户。
+  char temp_path[] = "/tmp/ticket_export_XXXXXX";
+  const int fd = mkstemp(temp_path);
+  if (fd < 0) return std::string();
+  close(fd);
+  const std::string path = temp_path;
   std::string error;
-  if (!stats_.ExportRoster(session, id, path, &error)) return std::string();
-  std::string body;
-  FILE* file = std::fopen(path.c_str(), "rb");
-  if (file == nullptr) return std::string();
-  char buffer[4096];
-  std::size_t read_bytes = 0;
-  while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
-    body.append(buffer, read_bytes);
+  if (!stats_.ExportRoster(session, id, path, &error)) {
+    std::remove(path.c_str());
+    return std::string();
   }
-  std::fclose(file);
+  std::string body;
+  std::ifstream in(path.c_str(), std::ios::binary);
+  if (in) {
+    body.assign((std::istreambuf_iterator<char>(in)),
+                std::istreambuf_iterator<char>());
+    in.close();
+  }
+  std::remove(path.c_str());
   return body;
 }
 
@@ -800,7 +809,7 @@ Response WebApp::Handle(Request request) {
     const std::string sid = MakeSalt();
     sessions_[sid] = session;
     Response response = Redirect("/dashboard");
-    response.headers.push_back("Set-Cookie: sid=" + sid + "; Path=/");
+    response.headers.push_back("Set-Cookie: sid=" + sid + "; Path=/; HttpOnly; SameSite=Lax");
     return response;
   }
 
@@ -825,7 +834,7 @@ Response WebApp::Handle(Request request) {
     const std::string sid = MakeSalt();
     sessions_[sid] = created;
     Response response = Redirect("/dashboard");
-    response.headers.push_back("Set-Cookie: sid=" + sid + "; Path=/");
+    response.headers.push_back("Set-Cookie: sid=" + sid + "; Path=/; HttpOnly; SameSite=Lax");
     return response;
   }
 
@@ -1057,7 +1066,7 @@ bool ReadRequest(int client, Request* request) {
       if (sid != std::string::npos) {
         std::string value = cookie.substr(sid + 4);
         const std::size_t stop = value.find_first_of("; \t\r\n");
-        if (stop != std::string::npos) value = value.substr(0, stop);
+        if (stop != std::string::npos) value.resize(stop);
         request->session_id = value;
       }
     }

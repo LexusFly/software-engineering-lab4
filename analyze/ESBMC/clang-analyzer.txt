@@ -1,0 +1,235 @@
+=== src/cli.cpp ===
+=== src/crypto.cpp ===
+=== src/domain.cpp ===
+=== src/main.cpp ===
+=== src/planted_defects.cpp ===
+src/planted_defects.cpp:18:3: warning: Potential leak of memory pointed to by 'numbers' [unix.Malloc]
+   18 |   int result = numbers[0];
+      |   ^
+src/planted_defects.cpp:15:36: note: Memory is allocated
+   15 |   int* numbers = static_cast<int*>(std::malloc(sizeof(int) * 8));
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:16:7: note: Assuming the condition is false
+   16 |   if (numbers == nullptr) return -1;
+      |       ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:16:3: note: Taking false branch
+   16 |   if (numbers == nullptr) return -1;
+      |   ^
+src/planted_defects.cpp:18:3: note: Potential leak of memory pointed to by 'numbers'
+   18 |   int result = numbers[0];
+      |   ^
+src/planted_defects.cpp:28:3: warning: Attempt to free released memory [unix.Malloc]
+   28 |   std::free(numbers);
+      |   ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:24:36: note: Memory is allocated
+   24 |   int* numbers = static_cast<int*>(std::malloc(sizeof(int)));
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:25:7: note: Assuming the condition is false
+   25 |   if (numbers == nullptr) return -1;
+      |       ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:25:3: note: Taking false branch
+   25 |   if (numbers == nullptr) return -1;
+      |   ^
+src/planted_defects.cpp:27:3: note: Memory is released
+   27 |   std::free(numbers);
+      |   ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:28:3: note: Attempt to free released memory
+   28 |   std::free(numbers);
+      |   ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:37:10: warning: Array access (from variable 'data') results in a null pointer dereference [core.NullDereference]
+   37 |   return data[0];
+      |          ^~~~
+src/planted_defects.cpp:34:7: note: Assuming pointer value is null
+   34 |   if (data == nullptr) {
+      |       ^~~~~~~~~~~~~~~
+src/planted_defects.cpp:34:3: note: Taking true branch
+   34 |   if (data == nullptr) {
+      |   ^
+src/planted_defects.cpp:37:10: note: Array access (from variable 'data') results in a null pointer dereference
+   37 |   return data[0];
+      |          ^~~~
+src/planted_defects.cpp:53:10: warning: Use of memory after it is freed [unix.Malloc]
+   53 |   return *numbers;
+      |          ^~~~~~~~
+src/planted_defects.cpp:49:36: note: Memory is allocated
+   49 |   int* numbers = static_cast<int*>(std::malloc(sizeof(int)));
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:50:7: note: Assuming the condition is false
+   50 |   if (numbers == nullptr) return -1;
+      |       ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:50:3: note: Taking false branch
+   50 |   if (numbers == nullptr) return -1;
+      |   ^
+src/planted_defects.cpp:52:3: note: Memory is released
+   52 |   std::free(numbers);
+      |   ^~~~~~~~~~~~~~~~~~
+src/planted_defects.cpp:53:10: note: Use of memory after it is freed
+   53 |   return *numbers;
+      |          ^~~~~~~~
+4 warnings generated.
+=== src/services.cpp ===
+=== src/store.cpp ===
+=== src/web.cpp ===
+src/web.cpp:345:15: warning: Value stored to 'tone' during its initialization is never read [deadcode.DeadStores]
+  345 |   const char* tone = "gray";
+      |               ^~~~   ~~~~~~
+src/web.cpp:345:15: note: Value stored to 'tone' during its initialization is never read
+  345 |   const char* tone = "gray";
+      |               ^~~~   ~~~~~~
+src/web.cpp:368:15: warning: Value stored to 'tone' during its initialization is never read [deadcode.DeadStores]
+  368 |   const char* tone = "gray";
+      |               ^~~~   ~~~~~~
+src/web.cpp:368:15: note: Value stored to 'tone' during its initialization is never read
+  368 |   const char* tone = "gray";
+      |               ^~~~   ~~~~~~
+src/web.cpp:773:24: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^
+src/web.cpp:786:24: note: Left side of '&&' is false
+  786 |   if (path == "/login" && request.method == "POST") {
+      |                        ^
+src/web.cpp:807:27: note: Left side of '&&' is false
+  807 |   if (path == "/register" && request.method == "POST") {
+      |                           ^
+src/web.cpp:832:3: note: Taking false branch
+  832 |   if (path == "/logout") {
+      |   ^
+src/web.cpp:839:7: note: Assuming 'logged_in' is true
+  839 |   if (!logged_in) {
+      |       ^~~~~~~~~~
+src/web.cpp:839:3: note: Taking false branch
+  839 |   if (!logged_in) {
+      |   ^
+src/web.cpp:846:25: note: Left side of '&&' is false
+  846 |   if (path == "/signup" && request.method == "POST") {
+      |                         ^
+src/web.cpp:863:25: note: Left side of '&&' is false
+  863 |   if (path == "/cancel" && request.method == "POST") {
+      |                         ^
+src/web.cpp:874:26: note: Left side of '&&' is false
+  874 |   if (path == "/confirm" && request.method == "POST") {
+      |                          ^
+src/web.cpp:885:26: note: Left side of '&&' is false
+  885 |   if (path == "/publish" && request.method == "POST") {
+      |                          ^
+src/web.cpp:904:25: note: Left side of '&&' is false
+  904 |   if (path == "/submit" && request.method == "POST") {
+      |                         ^
+src/web.cpp:915:26: note: Left side of '&&' is false
+  915 |   if (path == "/approve" && request.method == "POST") {
+      |                          ^
+src/web.cpp:926:26: note: Left side of '&&' is false
+  926 |   if (path == "/release" && request.method == "POST") {
+      |                          ^
+src/web.cpp:937:34: note: Left side of '&&' is false
+  937 |   if (path == "/cancel-activity" && request.method == "POST") {
+      |                                  ^
+src/web.cpp:948:25: note: Left side of '&&' is false
+  948 |   if (path == "/verify" && request.method == "POST") {
+      |                         ^
+src/web.cpp:954:3: note: Taking true branch
+  954 |   if (path == "/export") {
+      |   ^
+src/web.cpp:955:29: note: Calling 'WebApp::ExportCsv'
+  955 |     const std::string csv = ExportCsv(session, request.query);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:763:3: note: Taking false branch
+  763 |   if (it == query.end()) return std::string();
+      |   ^
+src/web.cpp:767:7: note: Assuming the condition is false
+  767 |   if (!stats_.ExportRoster(session, id, path, &error)) return std::string();
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:767:3: note: Taking false branch
+  767 |   if (!stats_.ExportRoster(session, id, path, &error)) return std::string();
+      |   ^
+src/web.cpp:770:3: note: Taking false branch
+  770 |   if (file == nullptr) return std::string();
+      |   ^
+src/web.cpp:773:24: note: Assuming this stream operation fails
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:773:10: note: Assuming the condition is true
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:773:3: note: Loop condition is true.  Entering loop body
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |   ^
+src/web.cpp:773:24: note: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:773:24: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^
+src/web.cpp:786:24: note: Left side of '&&' is false
+  786 |   if (path == "/login" && request.method == "POST") {
+      |                        ^
+src/web.cpp:807:27: note: Left side of '&&' is false
+  807 |   if (path == "/register" && request.method == "POST") {
+      |                           ^
+src/web.cpp:832:3: note: Taking false branch
+  832 |   if (path == "/logout") {
+      |   ^
+src/web.cpp:839:7: note: Assuming 'logged_in' is true
+  839 |   if (!logged_in) {
+      |       ^~~~~~~~~~
+src/web.cpp:839:3: note: Taking false branch
+  839 |   if (!logged_in) {
+      |   ^
+src/web.cpp:846:25: note: Left side of '&&' is false
+  846 |   if (path == "/signup" && request.method == "POST") {
+      |                         ^
+src/web.cpp:863:25: note: Left side of '&&' is false
+  863 |   if (path == "/cancel" && request.method == "POST") {
+      |                         ^
+src/web.cpp:874:26: note: Left side of '&&' is false
+  874 |   if (path == "/confirm" && request.method == "POST") {
+      |                          ^
+src/web.cpp:885:26: note: Left side of '&&' is false
+  885 |   if (path == "/publish" && request.method == "POST") {
+      |                          ^
+src/web.cpp:904:25: note: Left side of '&&' is false
+  904 |   if (path == "/submit" && request.method == "POST") {
+      |                         ^
+src/web.cpp:915:26: note: Left side of '&&' is false
+  915 |   if (path == "/approve" && request.method == "POST") {
+      |                          ^
+src/web.cpp:926:26: note: Left side of '&&' is false
+  926 |   if (path == "/release" && request.method == "POST") {
+      |                          ^
+src/web.cpp:937:34: note: Left side of '&&' is false
+  937 |   if (path == "/cancel-activity" && request.method == "POST") {
+      |                                  ^
+src/web.cpp:948:25: note: Left side of '&&' is false
+  948 |   if (path == "/verify" && request.method == "POST") {
+      |                         ^
+src/web.cpp:954:3: note: Taking true branch
+  954 |   if (path == "/export") {
+      |   ^
+src/web.cpp:955:29: note: Calling 'WebApp::ExportCsv'
+  955 |     const std::string csv = ExportCsv(session, request.query);
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:763:3: note: Taking false branch
+  763 |   if (it == query.end()) return std::string();
+      |   ^
+src/web.cpp:767:7: note: Assuming the condition is false
+  767 |   if (!stats_.ExportRoster(session, id, path, &error)) return std::string();
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:767:3: note: Taking false branch
+  767 |   if (!stats_.ExportRoster(session, id, path, &error)) return std::string();
+      |   ^
+src/web.cpp:770:3: note: Taking false branch
+  770 |   if (file == nullptr) return std::string();
+      |   ^
+src/web.cpp:773:24: note: Assuming stream reaches end-of-file here
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:773:10: note: Assuming the condition is true
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/web.cpp:773:3: note: Loop condition is true.  Entering loop body
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |   ^
+src/web.cpp:773:24: note: Read function called when stream is in EOF state. Function has no effect
+  773 |   while ((read_bytes = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4 warnings generated.

@@ -1,0 +1,31 @@
+name: C++ CI
+
+# 触发条件：向 lab4 分支推送，或向 lab4 发起 Pull Request 时自动运行。
+on:
+  push:
+    branches: [lab4]
+  pull_request:
+    branches: [lab4]
+
+jobs:
+  build-and-test:
+    # 使用 GitHub 提供的 Ubuntu 最新版虚拟机。
+    runs-on: ubuntu-latest
+    steps:
+      # 第一步：把仓库代码检出到虚拟机里。
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 第二步：安装 SQLite 开发库（项目数据访问层依赖 libsqlite3）。
+      - name: Install SQLite development library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsqlite3-dev
+
+      # 第三步：按 Makefile 编译全部源文件，生成 build/ticket_app。
+      - name: Build project
+        run: make -C code
+
+      # 第四步：运行规则单元测试与跨模块集成测试，任一失败则工作流失败。
+      - name: Run unit and integration tests
+        run: make -C code test

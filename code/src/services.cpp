@@ -33,6 +33,29 @@ std::string DecryptedName(const User& user) {
   return plain;
 }
 
+// 把字段转成 CSV 安全形式：以 = + - @ 开头的文本加单引号前缀，
+// 防止表格软件把它当公式执行；含逗号、引号、换行时用双引号包裹。
+std::string CsvField(const std::string& value) {
+  std::string field = value;
+  if (!field.empty()) {
+    const char lead = field[0];
+    if (lead == '=' || lead == '+' || lead == '-' || lead == '@' ||
+        lead == '\t' || lead == '\r') {
+      field.insert(field.begin(), '\'');
+    }
+  }
+  if (field.find_first_of(",\"\n\r") != std::string::npos) {
+    std::string quoted = "\"";
+    for (char ch : field) {
+      if (ch == '"') quoted += '"';
+      quoted += ch;
+    }
+    quoted += '"';
+    return quoted;
+  }
+  return field;
+}
+
 }  // namespace
 
 void LogService::Write(std::int64_t user_id, const std::string& action,
@@ -647,8 +670,9 @@ bool StatsService::ExportRoster(const Session& actor, std::int64_t activity_id,
       student_no = user.student_no;
       name = MaskName(DecryptedName(user));
     }
-    out << student_no << "," << name << "," << Label(item.status) << ","
-        << FormatTime(item.joined_at) << "\n";
+    out << CsvField(student_no) << "," << CsvField(name) << ","
+        << CsvField(Label(item.status)) << ","
+        << CsvField(FormatTime(item.joined_at)) << "\n";
   }
   log_->Write(actor.user_id, "stats.export", "activity", activity_id);
   return true;
