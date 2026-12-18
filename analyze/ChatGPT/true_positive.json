@@ -1,42 +1,42 @@
 {
   "1": {
+    "CWE": "CWE-401",
+    "name": "MemoryLeak",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "19",
+    "At": "return result;  // malloc 后未 free",
+    "note": "模型逐函数审计时指出 malloc 的 numbers 未释放。"
+  },
+  "2": {
+    "CWE": "CWE-415",
+    "name": "DoubleFree",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "28",
+    "At": "std::free(numbers);  // 同一指针释放两次",
+    "note": "模型指出同一指针连续 free 两次会导致未定义行为。"
+  },
+  "3": {
+    "CWE": "CWE-476",
+    "name": "NullPointerDereference",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "37",
+    "At": "return data[0];  // 判空分支未返回",
+    "note": "模型指出 data 为空时仍会解引用。"
+  },
+  "4": {
     "CWE": "CWE-120",
     "name": "BufferOverflow",
     "File": "code/src/planted_defects.cpp",
     "Line": "43",
     "At": "char buffer[16]; std::strcpy(buffer, input);",
-    "note": "模型指出 16 字节缓冲接收任意长度输入会栈溢出；与模糊测试发现的崩溃一致。"
-  },
-  "2": {
-    "CWE": "CWE-1236",
-    "name": "CSVInjection",
-    "File": "code/src/services.cpp",
-    "Line": "650",
-    "At": "out << student_no << \",\" << name << ...",
-    "note": "模型指出导出名单未对字段做 CSV 转义，姓名含逗号/引号会破坏列结构，以 = 开头可触发公式注入。"
-  },
-  "3": {
-    "CWE": "CWE-377",
-    "name": "InsecureTempFile",
-    "File": "code/src/web.cpp",
-    "Line": "765",
-    "At": "const std::string path = \"/tmp/ticket_export.csv\";",
-    "note": "模型指出固定临时路径可能被其他用户抢占或读到他人导出内容。"
-  },
-  "4": {
-    "CWE": "CWE-1004",
-    "name": "CookieWithoutHttpOnly",
-    "File": "code/src/web.cpp",
-    "Line": "803",
-    "At": "Set-Cookie: sid=...; Path=/",
-    "note": "模型指出会话 Cookie 未设置 HttpOnly/SameSite，页面脚本可读取。"
+    "note": "模型指出 16 字节缓冲区接收任意长度输入会栈溢出；与模糊测试发现一致。"
   },
   "5": {
-    "CWE": "CWE-563",
-    "name": "DeadStore",
-    "File": "code/src/web.cpp",
-    "Line": "345",
-    "At": "const char* tone = \"gray\";",
-    "note": "模型指出 switch 每个分支都覆盖 tone，初始值从未被读，属死存储；另一处 368 行相同。"
+    "CWE": "CWE-416",
+    "name": "UseAfterFree",
+    "File": "code/src/planted_defects.cpp",
+    "Line": "53",
+    "At": "std::free(numbers); return *numbers;",
+    "note": "模型指出 free 之后继续读取该内存。"
   }
 }

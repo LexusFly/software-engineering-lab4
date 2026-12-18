@@ -44,8 +44,11 @@ cppcheck --enable=all --inconclusive --std=c++17 -I. \
 > 只报告有把握的问题；最后把结论分成"真实缺陷"和"疑似误报"两类。
 > 不要修改代码，不要泛泛而谈代码风格。
 
-模型给出的 5 个真实缺陷（`ChatGPT/true_positive.json`）都在修复中处理；
-2 个疑似结论经核对为误报（`ChatGPT/false_positive.json`），例如它把
+模型逐函数审计时指出了全部 7 个植入缺陷，另外还发现 4 个真实缺陷：导出名单的 CSV
+注入、固定临时文件路径、会话 Cookie 缺少 HttpOnly/SameSite、`tone` 变量死存储
+（对应报告第 4 章的修复项）。按手册"每个工具最多记录 5 条"，`ChatGPT/true_positive.json`
+只保留 5 个植入缺陷作为样本。
+模型另有 2 个疑似结论经核对为误报（`ChatGPT/false_positive.json`），例如它把
 `ActivityDao::Search` 的 SQL 字符串拼接误判为注入，实际输入全部走 `?` 参数绑定。
 这说明大模型结果必须结合源码与工具复核，不能直接采信。
 
